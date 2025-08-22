@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clash Royale Winrate</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1 class="nigaaaa">WHAT DO YOU THINK</h1>
+    <div class="card">
+        <h1 class="playernme" id="playerName">Načítání...</h1>
+        <p class="wins">Wins: <span id="wins">0</span></p>
+        <p class="loses">Losses: <span id="losses">0</span></p>
+        <p>Winrate: <span class="winrate" id="winrate">0%</span></p>
+    </div>
+
+    <script>
+        async function getWinrate() {
+            try {
+                const response = await fetch('/winrate');
+                const data = await response.json();
+
+                document.getElementById('playerName').textContent = data.name;
+                document.getElementById('wins').textContent = data.wins;
+                document.getElementById('losses').textContent = data.losses;
+                document.getElementById('winrate').textContent = data.winrate + '%';
+            } catch (err) {
+                document.getElementById('playerName').textContent = 'Chyba při načítání';
+                console.error(err);
+            }
+        }
+
+        getWinrate();
+    </script>
+</body>
+</html>
